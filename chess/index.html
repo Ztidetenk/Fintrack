@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tabletop Chess</title>
+<meta name="description" content="Chess for two people on one phone. Lay it on the table and play.">
+<meta name="theme-color" content="#14211f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chess">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="game" class="game" hidden>
+  <section class="panel" id="panel-b" aria-label="Black"></section>
+
+  <div class="board-wrap">
+    <div class="board" id="board" role="group" aria-label="Chess board"></div>
+    <div class="overlay" id="promo" hidden></div>
+    <button class="overlay paused" id="paused" hidden>
+      <span class="paused-far" aria-hidden="true">Paused<small>Tap to resume</small></span>
+      <span>Paused<small>Tap to resume</small></span>
+    </button>
+  </div>
+
+  <section class="panel" id="panel-w" aria-label="White"></section>
+</main>
+
+<form id="setup" class="setup" hidden>
+  <header>
+    <div class="setup-pieces" id="setup-pieces" aria-hidden="true"></div>
+    <h1>Tabletop Chess</h1>
+    <p>Two players, one phone.</p>
+  </header>
+  <div class="setup-body">
+    <fieldset>
+      <legend>How are you sitting?</legend>
+      <div class="choices two">
+        <label><input type="radio" name="seating" value="table" checked><span><b>Face to face</b>Phone flat on the table, Black’s pieces turned to face them</span></label>
+        <label><input type="radio" name="seating" value="pass"><span><b>Side by side</b>Pass the phone, the board turns after each move</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Clock</legend>
+      <div class="choices five">
+        <label><input type="radio" name="time" value="0+0" checked><span><b>None</b></span></label>
+        <label><input type="radio" name="time" value="3+2"><span><b>3 + 2</b></span></label>
+        <label><input type="radio" name="time" value="5+0"><span><b>5</b></span></label>
+        <label><input type="radio" name="time" value="10+0"><span><b>10</b></span></label>
+        <label><input type="radio" name="time" value="15+10"><span><b>15 + 10</b></span></label>
+      </div>
+      <p class="hint">Minutes each, plus seconds added per move.</p>
+    </fieldset>
+    <button class="primary" type="submit">Start game</button>
+  </div>
+</form>
+
+<dialog id="menu" aria-label="Menu">
+  <div class="menu-actions">
+    <button class="primary" data-menu="close">Back to game</button>
+    <button data-menu="new">New game</button>
+    <button data-menu="seating"></button>
+    <button data-menu="sound"></button>
+    <button data-menu="copy">Copy moves (PGN)</button>
+  </div>
+  <ol class="moves" id="moves" aria-label="Moves so far"></ol>
+</dialog>
+
+<div class="sr" id="live" aria-live="polite"></div>
+<noscript>This game needs JavaScript turned on.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
